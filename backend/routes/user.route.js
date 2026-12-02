@@ -10,10 +10,11 @@ const {
   ratelimiterMiddleware,
 } = require("../middleware/ratelimiter.middleware");
 const userRoute = express.Router();
+const { loginAttemps } = require("../middleware/loginAttemps.middleware");
 
 //Route d'authentification
 userRoute.post("/register", passwordHashedMiddleware, RouteUser.Register);
-userRoute.post("/login", ratelimiterMiddleware, RouteUser.Login);
+userRoute.post("/login", ratelimiterMiddleware, loginAttemps, RouteUser.Login);
 
 //Route des utilisateurs
 // userRoute.get("/finduser");
@@ -25,6 +26,7 @@ userRoute.put(
 userRoute.put(
   "/upgradePassword",
   authentificationMiddleware,
+  passwordHashedMiddleware,
   RouteUser.UpgradePassword_hashed
 );
 userRoute.delete("/delete", authentificationMiddleware, RouteUser.DeleteUser);
