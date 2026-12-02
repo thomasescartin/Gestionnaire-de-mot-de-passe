@@ -2,8 +2,8 @@ const argon2 = require("argon2");
 
 exports.passwordHashedMiddleware = async (req, res, next) => {
   try {
-    if (req.body.password_hash) {
-      req.body.password_hash = await argon2.hash(req.body.password_hash);
+    if (req.body.password_hashed) {
+      req.body.password_hashed = await argon2.hash(req.body.password_hashed);
     }
     next();
   } catch (error) {

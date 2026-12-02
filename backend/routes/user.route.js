@@ -3,11 +3,17 @@ const RouteUser = require("../controller/users.controller");
 const {
   authentificationMiddleware,
 } = require("../middleware/authentification.middleware");
+const {
+  passwordHashedMiddleware,
+} = require("../middleware/passwordHashed.middleware");
+const {
+  ratelimiterMiddleware,
+} = require("../middleware/ratelimiter.middleware");
 const userRoute = express.Router();
 
 //Route d'authentification
-userRoute.post("/register", RouteUser.Register);
-userRoute.post("/login", RouteUser.Login);
+userRoute.post("/register", passwordHashedMiddleware, RouteUser.Register);
+userRoute.post("/login", ratelimiterMiddleware, RouteUser.Login);
 
 //Route des utilisateurs
 // userRoute.get("/finduser");

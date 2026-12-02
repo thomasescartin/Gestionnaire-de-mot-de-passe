@@ -6,9 +6,9 @@ const UserModel = require("../model/users.model");
 // Inscription
 const Register = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password_hashed } = req.body;
 
-    if (!email || !password) {
+    if (!email || !password_hashed) {
       return res.status(400).json({
         message: "Email et mot de passe obligatoires.",
       });
@@ -19,17 +19,6 @@ const Register = async (req, res) => {
     if (existingUser) {
       return res.status(409).json({
         message: "Email déjà utilisé.",
-      });
-    }
-
-    // Le mot de passe doit être hashé côté serveur.
-    // Ici, on suppose que le middleware de hashage
-    // place le résultat dans req.body.password_hashed.
-    const { password_hashed } = req.body;
-
-    if (!password_hashed) {
-      return res.status(400).json({
-        message: "Mot de passe hashé manquant.",
       });
     }
 
