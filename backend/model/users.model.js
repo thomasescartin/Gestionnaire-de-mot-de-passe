@@ -40,7 +40,7 @@ const UserModel = {
   async updatePassword({ id_user, password_hashed }) {
     const [result] = await db.execute(
       " UPDATE users set password_hashed = ? WHERE id_user = ?",
-      [id_user, password_hashed]
+      [password_hashed, id_user]
     );
     return result.affectedRows;
   },
