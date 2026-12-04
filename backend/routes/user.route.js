@@ -9,11 +9,19 @@ const {
 const {
   ratelimiterMiddleware,
 } = require("../middleware/ratelimiter.middleware");
-const userRoute = express.Router();
 const { loginAttemps } = require("../middleware/loginAttemps.middleware");
+const validate = require("../middleware/validate.middleware");
+const { registerSchema } = require("../validator/auth.schema");
+
+const userRoute = express.Router();
 
 //Route d'authentification
-userRoute.post("/register", passwordHashedMiddleware, RouteUser.Register);
+userRoute.post(
+  "/register",
+  validate(registerSchema),
+  passwordHashedMiddleware,
+  RouteUser.Register
+);
 userRoute.post("/login", ratelimiterMiddleware, loginAttemps, RouteUser.Login);
 
 //Route des utilisateurs
