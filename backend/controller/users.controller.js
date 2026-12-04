@@ -53,8 +53,14 @@ const Login = async (req, res) => {
       });
     }
 
-    // On suppose ici que le middleware de vérification
-    // du mot de passe a déjà validé les identifiants.
+    const passwordValid = await argon2.verify(user.password_hashed, password);
+
+    if (!passwordValid) {
+      return res.status(401).json({
+        message: "Identifiants incorrects.",
+      });
+    }
+
     const token = jwt.sign(
       {
         id_user: user.id_user,
