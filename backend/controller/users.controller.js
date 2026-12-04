@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const argon2 = require("argon2");
 require("dotenv/config");
 
 const UserModel = require("../model/users.model");
