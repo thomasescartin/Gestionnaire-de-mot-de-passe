@@ -11,10 +11,10 @@ const UserModel = {
   },
 
   //Trouver un utilisateur avec son email
-  async findByEmail(email, password_hashed) {
+  async findByEmail(email) {
     const [rows] = await db.execute(
       "SELECT id_user, email, password_hashed FROM users WHERE email = ?",
-      [email, password_hashed]
+      [email]
     );
     return rows[0] || null;
   },
@@ -22,7 +22,7 @@ const UserModel = {
   //Trouver un utilisateur avec son id
   async findById(id_user) {
     const [rows] = await db.execute(
-      "SELECT id_user, email, password_hashed FROM users WHERE id = ?",
+      "SELECT id_user, email, password_hashed FROM users WHERE id_user = ?",
       [id_user]
     );
     return rows[0] || null;

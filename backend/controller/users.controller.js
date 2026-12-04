@@ -44,7 +44,7 @@ const Register = async (req, res) => {
 // Connexion
 const Login = async (req, res) => {
   try {
-    const { email } = req.body;
+    const { email, password } = req.body;
 
     const user = await UserModel.findByEmail(email);
 

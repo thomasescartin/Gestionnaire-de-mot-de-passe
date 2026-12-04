@@ -22,7 +22,7 @@ userRoute.post(
   passwordHashedMiddleware,
   RouteUser.Register
 );
-userRoute.post("/login", ratelimiterMiddleware, loginAttemps, RouteUser.Login);
+userRoute.post("/login", RouteUser.Login);
 
 //Route des utilisateurs
 // userRoute.get("/finduser");
